@@ -34,7 +34,7 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 ```
 
 ## init/1
-You should export it should return:
+You should export it and it should return:
 ```erlang
 -type init_return() :: {ok, childspecs()}
                      | {ok, childspecs(), default_childspec()}
