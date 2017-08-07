@@ -33,8 +33,8 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type   timeout_option() :: {'timeout', timeout()}.
 ```
 
-
-Your `init/1` function should return:
+## init/1
+You should export it should return:
 ```erlang
 -type init_return() :: {ok, childspecs()}
                      | {ok, childspecs(), default_childspec()}
