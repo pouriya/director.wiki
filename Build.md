@@ -23,17 +23,17 @@ $ rebar3 compile
 ##### Rebar3
 Put this in deps in rebar.config:
 ```erlang
-{sockerl, "17.8.7"}
+{director, "17.8.7"}
 ```
 
 ##### Rebar
 Put this in deps in rebar.config:
 ```erlang
-{sockerl, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/sockerl.git", {tag, "17.8.7"}}}
+{director, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/sockerl.git", {tag, "17.8.7"}}}
 ```
 
 ##### Mix
 Put this in deps in mix.exs:
 ```elixir
-{:sockerl, "~> 17.8.7"}
+{:director, "~> 17.8.7"}
 ```
