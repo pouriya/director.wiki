@@ -138,5 +138,12 @@ You should export it and it should return:
 %% If 'count's are in integer type, they will sum with each other.
 %% Your plan list will add to plan list of default childspec.
 %% If 'modules's are in list type, they will sum with each other.
-%% 
 -type    append() :: boolean().
+
+%% It's like 'childspec/0' type, but it has not 'id' and 'append' keys.
+-type  default_childspec() :: #{start => start()
+                               ,plan => plan()
+                               ,count => count()
+                               ,terminate_timeout => terminate_timeout()
+                               ,type => type()
+                               ,modules => modules()}.
