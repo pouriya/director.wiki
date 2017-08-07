@@ -15,16 +15,16 @@ director:start(CallbackModule, InitArgument, StartOpts).
 director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 ```
 
-**CallbackModule**: It's your callback module.  
+**CallbackModule**: It's your callback module.
 **InitArgument**: It can be anything in any type, **Director** will pass this to `CallbackModule:init/1`.  
-**RegisterName**: Name for registering director. type:
+**RegisterName**: Name for registering director.  
 ```erlang
 -type register_name() :: {'local', atom()}
                        | {'global', atom()}
                        | {'via', module(), term()}.
 ```
 **StartOpts**:
-```
+```erlang
 -type start_options() :: [start_option()] | [].
 -type  start_option() :: debug() | spawn_options() | timeout_option().
 -type   debug() :: {'debug'
