@@ -16,7 +16,8 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 ```
 
 **CallbackModule**: It's your callback module.
-**InitArgument**: It can be anything in any type, **Director** will pass this to `CallbackModule:init/1`.  
+**InitArgument**: It can be anything in any type, **Director** will pass this to  
+`CallbackModule:init/1`.  
 **RegisterName**: Name for registering director.  
 ```erlang
 -type register_name() :: {'local', atom()}
@@ -60,7 +61,8 @@ You should export it and it should return:
 
 
 %% Plan is an empty list or a list of plan elements.
-%% Director after every crash checks an element of this list in order to do specific action for crash.
+%% Director after every crash checks an element of this list in order to do 
+%%  specific action for crash.
 %% Possible elements for plan list:
 %% restart:
 %%  Director restarts child.
@@ -75,15 +77,15 @@ You should export it and it should return:
 %%  Director exactly will crash with reason Reason.
 %%
 %% wait: 
-%%  Director will not restart process, 
-%%  but you can restart it using director:restart_child/2 and you can use supervisor:restart_child/2 too.
+%%  Director will not restart process, But you can restart it using 
+%%   director:restart_child/2 and you can use supervisor:restart_child/2 too.
 %%
 %% delete:
 %%  Director deletes child from its children.
 %%
 %% fun/2: director will execute fun with 2 arguments.
-%%  First argument is crash reason for process and second argument is restart count for process.
-%%  Fun should return one of previous terms.
+%%  First argument is crash reason for process and second argument is restart 
+%%   count for process. Fun should return one of previous terms.
 %%
 %% Default plan is:
 %% [fun
@@ -120,8 +122,10 @@ You should export it and it should return:
 -type    count() :: 'infinity' | non_neg_integer().
 
 %% How much time director should wait for process termination?
-%% 0 means brutal kill and director will kill your process using erlang:exit(YourProcess, kill).
-%% For workers default value is 1000 milliseconds and for supervisors default value is 'infinity'.
+%% 0 means brutal kill and director will kill your process using 
+%%  erlang:exit(YourProcess, kill).
+%% For workers default value is 1000 milliseconds and for supervisors default 
+%%  value is 'infinity'.
 -type    terminate_timeout() :: 'infinity' | non_neg_integer().
 
 %% default is 'worker'
@@ -131,7 +135,8 @@ You should export it and it should return:
 -type    modules() :: [module()] | 'dynamic'.
 
 %% Default value is 'false'
-%% When you specified default childspec and define 'append' to 'true', some values of your childspec will add to some values of default childspec:
+%% When you specified default childspec and define 'append' to 'true', some 
+%%  values of your childspec will add to some values of default childspec:
 %% What values:
 %% Your Args will add to Args of default childspec.
 %% If 'terminate_timeout's are in integer type, they will sum with each other.
