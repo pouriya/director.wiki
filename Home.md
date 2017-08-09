@@ -27,6 +27,7 @@ According to the Erlang's manual documentation:
 * **Director** is not a generic behavior like `gen_sever`, etc. It was written as Erlang special process and it's so fast ! (Don't worry about handling system messages, it handles)
 * **Director** has its own clean debug output for any working state.  
 * **Director** makes necessary reports to `error_logger` just like OTP/Supervisor.(So some useful libraries like `lager` can use its output and don't need to write new code for understanding **Director**'s reports)  
+* **Director** has 3 modes for giving details to `error_logger`: `short`, `long` and `off`.
 
 If you are familiar with OTP/supervisor, by comparing **Director** and OTP/Supervisor you can understand that it's more flexible and more useful.
 
