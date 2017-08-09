@@ -1,3 +1,4 @@
+
 Write your worker (process which should do something and may be crash, etc.
 ```erlang
 -module(bar).
