@@ -71,9 +71,7 @@ true
 5> director:which_children(foo_sup) == supervisor:which_children(foo_sup).
 %% some debug lines
 true
-6> 
-6> 
-6> 
+
 6> director:get_childspec(foo_sup, bar_id).
 *DBG* director "foo_sup" got request "{get_childspec,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.801>" 
 *DBG* director "foo_sup" sent "{ok,#{append => false,count => 2,id => bar_id,
@@ -119,11 +117,12 @@ true
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.844>" 
 *DBG* director "foo_sup" sent "{ok,<0.107.0>}" to "<0.103.0>"
 *DBG* director "foo_sup" got exit signal for pid "<0.107.0>" with reason "killed"
-ok
 *DBG* director "foo_sup" is running plan "restart" for id "bar_id"
+ok
 
 %% Check its pid
-12> director:get_pid(foo_sup, bar_id).                                          *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.853>" 
+12> director:get_pid(foo_sup, bar_id).                                          
+*DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.853>" 
 *DBG* director "foo_sup" sent "{ok,<0.121.0>}" to "<0.103.0>"
 {ok,<0.121.0>} 
 %% pid changed, then child restarted
@@ -134,8 +133,8 @@ ok
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.861>" 
 *DBG* director "foo_sup" sent "{ok,<0.121.0>}" to "<0.103.0>"
 *DBG* director "foo_sup" got exit signal for pid "<0.121.0>" with reason "killed"
-ok
 *DBG* director "foo_sup" is running plan "{restart,5000}" for id "bar_id"
+ok
 
 %% Check its pid before spending time
 14> director:get_pid(foo_sup, bar_id).
@@ -265,10 +264,9 @@ ok
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.1009>" 
 *DBG* director "foo_sup" sent "{ok,<0.148.0>}" to "<0.103.0>"
 *DBG* director "foo_sup" got exit signal for pid "<0.148.0>" with reason "oops"
-ok
 *DBG* director "foo_sup" is running plan "delete" for id "bar_id"
+ok
 
- 
 32> director:which_children(foo_sup).
 *DBG* director "foo_sup" got request "which_children" from "<0.103.0>" with tag "#Ref<0.0.1.1020>" 
 *DBG* director "foo_sup" sent "[]" to "<0.103.0>"
