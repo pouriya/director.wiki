@@ -39,10 +39,9 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type    debug_mode() :: 'short' | 'long' | 'off'.
 ```
 --------------------------------------------------------------------------------
-If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with  
-short details about child starting or terminating. If it is `long`, details will 
-have full information about child and if it is `off`, **Director** will never  
-call `error_logger`.
+If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with short  
+details about child starting or terminating. If it is `long`, details will have  
+full information about child and if it is `off`, **Director** will never call `error_logger`.
 
 ## init/1
 You should export it and it should return:
