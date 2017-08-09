@@ -153,7 +153,8 @@ ok
 *DBG* director "foo_sup" sent "{ok,<0.125.0>}" to "<0.103.0>"
 {ok,<0.125.0>} %% Restarted again
 
-%% According to our plan, in third crash it should be wait for calling it for restart
+%% According to our plan, in third crash it should be wait for calling it 
+%% for restart
 16> KillBar(kill).                    
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.879>" 
 *DBG* director "foo_sup" sent "{ok,<0.125.0>}" to "<0.103.0>"
@@ -261,7 +262,8 @@ ok
  
 *DBG* director "foo_sup" got restart event for child-id "bar_id" with timer reference "#Ref<0.0.1.1007>"
 
-%% According to our plan, if process crashed with reason 'oops',it should be deleted from directror.
+%% According to our plan, if process crashed with reason 'oops'
+%% it should be deleted from directror.
 31> KillBar(oops).    
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.1009>" 
 *DBG* director "foo_sup" sent "{ok,<0.148.0>}" to "<0.103.0>"
@@ -364,7 +366,8 @@ ok
 
 %% Default plan is [fun director:default_plan_element_fun/2]
 %% our default childspec plan is [restart]
-%% So our plan if [restart] ++ [fun director:default_plan_element_fun/2] or [restart, fun director:default_plan_element_fun/2]
+%% So our plan is [restart] ++ [fun director:default_plan_element_fun/2] or 
+%% [restart, fun director:default_plan_element_fun/2]
 38> director:get_plan(foo_sup, 3).
 *DBG* director "foo_sup" got request "{get_plan,3}" from "<0.103.0>" with tag "#Ref<0.0.1.1095>" 
 *DBG* director "foo_sup" sent "{ok,[restart,
