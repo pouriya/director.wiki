@@ -27,12 +27,22 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 **StartOpts**:
 ```erlang
 -type start_options() :: [start_option()] | [].
--type  start_option() :: debug() | spawn_options() | timeout_option().
+-type  start_option() :: debug_option()
+                       | spawn_options()
+                       | timeout_option()
+                       | debug_mode_option().
 -type   debug() :: {'debug'
                    ,['trace' | 'log' | 'statistics' | 'debug'] | []}.
 -type   spawn_options() :: {'spawn_opt', proc_lib:spawn_option()}.
 -type   timeout_option() :: {'timeout', timeout()}.
+-type   debug_mode_option() :: {'debug_mode', debug_mode()}.
+-type    debug_mode() :: 'short' | 'long' | 'off'.
 ```
+--------------------------------------------------------------------------------
+If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with  
+short details about child starting or terminating. If it is `long`, details will 
+have full information about child and if it is `off`, **Director** will never  
+call `error_logger`.
 
 ## init/1
 You should export it and it should return:
