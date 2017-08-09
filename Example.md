@@ -43,10 +43,11 @@ In `start_link/0` we called `director:start_link/4` with registered name `foo_su
 
 Compile files and go to the Erlang shell:
 ```erlang
-Erlang/OTP 19 [erts-8.3] [source-d5c06c6] [64-bit] [smp:8:8] [async-threads:0] [hipe] [kernel-poll:false]
+Erlang/OTP 19 [erts-8.3] [source-d5c06c6] [64-bit] [smp:8:8] [async-threads:0] 
+[hipe] [kernel-poll:false]
 
 Eshell V8.3  (abort with ^G)
-%% If you want to know more about director's debugging, start sasl application here
+%% If you want to know more about director's debugging, start sasl application
 %% application:start(sasl).
 1> foo:start_link().
 {ok,<0.106.0>}
@@ -112,8 +113,8 @@ true
         ok
     end.
 #Fun<erl_eval.6.118419387>
-
-%% According to our plan [restart, {restart, 5000}, wait], first time it should be restarted.
+%% According to our plan [restart, {restart, 5000}, wait], first time it should
+%%  be restarted.
 11> KillBar(kill).
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.844>" 
 *DBG* director "foo_sup" sent "{ok,<0.107.0>}" to "<0.103.0>"
@@ -191,8 +192,8 @@ ok
 {ok,2}
 
 %% In this plan if child crashed with reason 'oops', will deleted from director
-%% If its crash count is odd, it will restarted after 3000 milliseconds and otherwise
-%%  it will be restarted.
+%% If its crash count is odd, it will restarted after 3000 milliseconds and 
+%% otherwise it will be restarted.
 22> Plan = [fun(oops, _RestartCount) -> 
 22>                delete;
 22>            (_Reason, RestartCount) when RestartCount rem 2 == 0 ->
@@ -315,7 +316,8 @@ ok
  {ok,<0.163.0>},
  {ok,<0.164.0>}]
 
-36> director:get_pids(foo_sup).                                                 *DBG* director "foo_sup" got request "get_pids" from "<0.103.0>" with tag "#Ref<0.0.1.1075>" 
+36> director:get_pids(foo_sup).                                                 
+*DBG* director "foo_sup" got request "get_pids" from "<0.103.0>" with tag "#Ref<0.0.1.1075>" 
 *DBG* director "foo_sup" sent "[{8,<0.162.0>},
                                 {1,<0.154.0>},
                                 {7,<0.161.0>},
@@ -337,7 +339,8 @@ ok
  {2,<0.156.0>},
  {5,<0.159.0>}]
 
-37> director:which_children(foo_sup).                                           *DBG* director "foo_sup" got request "which_children" from "<0.103.0>" with tag "#Ref<0.0.1.1083>" 
+37> director:which_children(foo_sup).                                           
+*DBG* director "foo_sup" got request "which_children" from "<0.103.0>" with tag "#Ref<0.0.1.1083>" 
 *DBG* director "foo_sup" sent "[{8,<0.162.0>,worker,[bar]},
                                 {1,<0.154.0>,worker,[bar]},
                                 {7,<0.161.0>,worker,[bar]},
@@ -384,7 +387,8 @@ ok
       modules => [bar],
       plan => [restart,#Fun<director.default_plan_element_fun.2>],
       start => {bar,start_link,[]},
-      terminate_timeout => 2000, %% 1000 is default for workers and 1000 was in our default childspec
+      terminate_timeout => 2000, %% 1000 is default for workers and 
+                                 %% 1000 was in our default childspec
       type => worker}}
 ```
 
