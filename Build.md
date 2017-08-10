@@ -29,7 +29,7 @@ Put this in deps in rebar.config:
 ##### Rebar
 Put this in deps in rebar.config:
 ```erlang
-{director, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/sockerl.git", {tag, "17.8.9"}}}
+{director, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/director.git", {tag, "17.8.9"}}}
 ```
 
 ##### Mix
