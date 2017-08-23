@@ -30,7 +30,8 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type  start_option() :: debug_option()
                        | spawn_options()
                        | timeout_option()
-                       | debug_mode_option().
+                       | debug_mode_option()
+                       | table_type_option().
 -type   debug_option() :: {'debug'
                           ,['trace' 
                            |'log' 
@@ -41,6 +42,8 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type   timeout_option() :: {'timeout', timeout()}.
 -type   debug_mode_option() :: {'debug_mode', debug_mode()}.
 -type    debug_mode() :: 'short' | 'long' | 'off'.
+-type   table_type_option() :: {'table_type', table_type()}.
+-type    table_type() :: 'list' | 'ets'.
 ```
 --------------------------------------------------------------------------------
 If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with short  
