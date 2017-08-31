@@ -119,19 +119,13 @@ You should export it and it should return:
 %% delete:
 %%  Director deletes child from its children.
 %%
-%% fun/2: director will execute fun with 2 arguments.
-%%  First argument is crash reason for process and second argument is restart 
-%%   count for process. Fun should return one of previous terms.
+%% fun/3: director will execute fun with 2 arguments.
+%%  First argument is id of child and second argument is crash reason for this child and third argument is 
+%%  restart count for process. Fun should return one of previous terms.
 %%
 %% Default plan is:
 %% [fun
-%%      (normal, _RestartCount) ->
-%%          delete;
-%%      (shutdown, _RestartCount) ->
-%%          delete;
-%%      ({shutdown, _Reason}, _RestartCount) ->
-%%          delete;
-%%      (_Reason, _RestartCount) ->
+%%      (_Id, _Reason, _RestartCount) ->
 %%          restart
 %%  end]
 -type    plan() :: [plan_element()] | [].
@@ -151,7 +145,7 @@ You should export it and it should return:
                                   | {'stop', Reason::term()}).
 
 %% How much time you want to run plan?
-%% Default value is 1.
+%% Default value is 5.
 %% What if i want to restart my process 500 times?
 %%  Do i need a list with 500 'restart's?
 %%  No, I just need plan ['restart'] and 'count' 500 :)
