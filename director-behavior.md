@@ -70,6 +70,7 @@ log_validate(Id, {info, start}) ->
 validate_log(Id, {error, Reason}) ->
     short. % default
 ```
+Default validator is `director:log_validate/2` which is equal to `fun(_Id, _Extra) -> short end`.
 ## init/1
 You should export it and it should return:
 ```erlang
