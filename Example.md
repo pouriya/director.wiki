@@ -367,11 +367,11 @@ ok
 %% Default plan is [fun director:plan_element_fun/3]
 %% our default childspec plan is [restart]
 %% So our plan is [restart] ++ [fun director:plan_element_fun/3] or 
-%% [restart, fun director:default_plan_element_fun/2]
+%% [restart, fun director:plan_element_fun/3]
 38> director:get_plan(foo_sup, 3).
 *DBG* director "foo_sup" got request "{get_plan,3}" from "<0.103.0>" with tag "#Ref<0.0.1.1095>" 
 *DBG* director "foo_sup" sent "{ok,[restart,
-                                    #Fun<director.default_plan_element_fun.2>]}" to "<0.103.0>"
+                                    #Fun<director.plan_element_fun.3>]}" to "<0.103.0>"
 {ok,[restart,#Fun<director.plan_element_fun.3>]}
 
 39> director:get_childspec(foo_sup, 3). 
