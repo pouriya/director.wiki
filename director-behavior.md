@@ -43,15 +43,33 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type   table_type_option() :: {'table_type', table_type()}.
 -type    table_type() :: 'list' | 'ets'.
 -type   log_validate_fun_option() :: {'log_validate_fun', log_validate_fun()}.
--type    log_validate_fun() :: fun((Id::term(), Type:: {'crash', Reason::term()} | 'start') ->
-                                   log_mode()).
+-type    log_validate_fun() :: fun((Id:: '$director' | term()
+                                   ,Type:: {'info', 'start'}
+                                         | {'warning', term()}
+                                         | {'error', term()}) ->
+                                      log_mode()).
 -type     log_mode() :: 'short' | 'long' | 'none'.
 ```
 --------------------------------------------------------------------------------
-If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with short  
-details about child starting or terminating. If it is `long`, details will have  
-full information about child and if it is `off`, **Director** will never call `error_logger`.
+By default director calls standard `error_logger` for starting children, crashing children, receiving unexpected messages or calls and terminating itself with short description. If you specify `validate_log_fun` option, your fun will be called for every `error_logger` call and should return one of `short`, `long` and `none`. your fun can has following clauses:
+```erlang
 
+% When director itself receives unknown message
+log_validate('$director', {warning,receive_unexpected_message}) ->
+    short; % default
+% When director itself receives unknown call
+log_validate('$director', {warning,receive_unexpected_call}) ->
+    short; % default
+% When director itself is terminating with reason Reason
+log_validate('$director', {error, Reason}) ->
+    short; % default, just prints its reason and state, if you want director prints its children, return long
+% When director starts a child with id Id
+log_validate(Id, {info, start}) ->
+    short; % default
+% When director's child with id Id crashed with reason Reason
+validate_log(Id, {error, Reason}) ->
+    short. % default
+```
 ## init/1
 You should export it and it should return:
 ```erlang
