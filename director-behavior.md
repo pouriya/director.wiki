@@ -30,8 +30,8 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type  start_option() :: debug_option()
                        | spawn_options()
                        | timeout_option()
-                       | debug_mode_option()
-                       | table_type_option().
+                       | table_type_option()
+                       log_validate_fun_option().
 -type   debug_option() :: {'debug'
                           ,['trace' 
                            |'log' 
@@ -40,10 +40,12 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
                           |[]}.
 -type   spawn_options() :: {'spawn_opt', proc_lib:spawn_option()}.
 -type   timeout_option() :: {'timeout', timeout()}.
--type   debug_mode_option() :: {'debug_mode', debug_mode()}.
--type    debug_mode() :: 'short' | 'long' | 'off'.
 -type   table_type_option() :: {'table_type', table_type()}.
 -type    table_type() :: 'list' | 'ets'.
+-type   log_validate_fun_option() :: {'log_validate_fun', log_validate_fun()}.
+-type    log_validate_fun() :: fun((Id::term(), Type:: {'crash', Reason::term()} | 'start') ->
+                                   log_mode()).
+-type     log_mode() :: 'short' | 'long' | 'none'.
 ```
 --------------------------------------------------------------------------------
 If `debug_mode` sets to `short`, **Director** makes call to `error_logger` with short  
