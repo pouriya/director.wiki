@@ -195,11 +195,11 @@ ok
 %% In this plan if child crashed with reason 'oops', will deleted from director
 %% If its crash count is odd, it will restarted after 3000 milliseconds and 
 %% otherwise it will be restarted.
-22> Plan = [fun(oops, _RestartCount) -> 
+22> Plan = [fun(_Id, oops, _RestartCount) -> 
 22>                delete;
-22>            (_Reason, RestartCount) when RestartCount rem 2 == 0 ->
+22>            (_Id, _Reason, RestartCount) when RestartCount rem 2 == 0 ->
 22>                restart;
-22>            (_Reason, _RestartCount) ->
+22>            (_Id, _Reason, _RestartCount) ->
 22>                {restart, 3000}
 22>         end].
 [#Fun<erl_eval.12.118419387>]
@@ -263,7 +263,7 @@ ok
 *DBG* director "foo_sup" got restart event for child-id "bar_id" with timer reference "#Ref<0.0.1.1007>"
 
 %% According to our plan, if process crashed with reason 'oops'
-%% it should be deleted from directror.
+%% it should be deleted from director.
 31> KillBar(oops).    
 *DBG* director "foo_sup" got request "{get_pid,bar_id}" from "<0.103.0>" with tag "#Ref<0.0.1.1009>" 
 *DBG* director "foo_sup" sent "{ok,<0.148.0>}" to "<0.103.0>"
@@ -364,31 +364,31 @@ ok
  {2,<0.156.0>,worker,[bar]},
  {5,<0.159.0>,worker,[bar]}]
 
-%% Default plan is [fun director:default_plan_element_fun/2]
+%% Default plan is [fun director:plan_element_fun/3]
 %% our default childspec plan is [restart]
-%% So our plan is [restart] ++ [fun director:default_plan_element_fun/2] or 
+%% So our plan is [restart] ++ [fun director:plan_element_fun/3] or 
 %% [restart, fun director:default_plan_element_fun/2]
 38> director:get_plan(foo_sup, 3).
 *DBG* director "foo_sup" got request "{get_plan,3}" from "<0.103.0>" with tag "#Ref<0.0.1.1095>" 
 *DBG* director "foo_sup" sent "{ok,[restart,
                                     #Fun<director.default_plan_element_fun.2>]}" to "<0.103.0>"
-{ok,[restart,#Fun<director.default_plan_element_fun.2>]}
+{ok,[restart,#Fun<director.plan_element_fun.3>]}
 
 39> director:get_childspec(foo_sup, 3). 
 *DBG* director "foo_sup" got request "{get_childspec,3}" from "<0.103.0>" with tag "#Ref<0.0.1.1102>" 
-*DBG* director "foo_sup" sent "{ok,#{append => true,count => 6,id => 3,
+*DBG* director "foo_sup" sent "{ok,#{append => true,count => 10,id => 3,
                                      modules => [bar],
                                      plan =>
                                          [restart,
-                                          #Fun<director.default_plan_element_fun.2>],
+                                          #Fun<director.plan_element_fun.3>],
                                      start => {bar,start_link,[]},
                                      terminate_timeout => 2000,
                                      type => worker}}" to "<0.103.0>"
 {ok,#{append => true,
-      count => 6, %% 1 is default and 5 was in our default childspec
+      count => 10, %% 5 is default and 5 was in our default childspec
       id => 3,
       modules => [bar],
-      plan => [restart,#Fun<director.default_plan_element_fun.2>],
+      plan => [restart,#Fun<director.plan_element_fun.3>],
       start => {bar,start_link,[]},
       terminate_timeout => 2000, %% 1000 is default for workers and 
                                  %% 1000 was in our default childspec
