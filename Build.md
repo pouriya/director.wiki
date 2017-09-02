@@ -1,11 +1,11 @@
 ## Get source
 ```sh
-$ git clone --branch 17.9 https://github.com/Pouriya-Jahanbakhsh/director.git
+$ git clone --branch 17.9.2 https://github.com/Pouriya-Jahanbakhsh/director.git
 ```
 
 
 ## Get compiled
-From [Release 17.9](https://github.com/Pouriya-Jahanbakhsh/director/releases/tag/17.8.9) Download **director-17.9.tar.gz**
+From [Release 17.9.2](https://github.com/Pouriya-Jahanbakhsh/director/releases/tag/17.9.2) Download **director-17.9.2.tar.gz**
 
 
 
@@ -23,17 +23,17 @@ $ rebar3 compile
 ##### Rebar3
 Put this in deps in rebar.config:
 ```erlang
-{director, "17.9"}
+{director, "17.9.2"}
 ```
 
 ##### Rebar
 Put this in deps in rebar.config:
 ```erlang
-{director, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/director.git", {tag, "17.9"}}}
+{director, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/director.git", {tag, "17.9.2"}}}
 ```
 
 ##### Mix
 Put this in deps in mix.exs:
 ```elixir
-{:director, "~> 17.9"}
+{:director, "~> 17.9.2"}
 ```
