@@ -31,7 +31,7 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
                        | spawn_options()
                        | timeout_option()
                        | table_type_option()
-                       log_validate_fun_option().
+                       | log_validator_option().
 -type   debug_option() :: {'debug'
                           ,['trace' 
                            |'log' 
@@ -42,35 +42,35 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type   timeout_option() :: {'timeout', timeout()}.
 -type   table_type_option() :: {'table_type', table_type()}.
 -type    table_type() :: 'list' | 'ets'.
--type   log_validate_fun_option() :: {'log_validate_fun', log_validate_fun()}.
--type    log_validate_fun() :: fun((Id:: '$director' | term()
-                                   ,Type:: {'info', 'start'}
-                                         | {'warning', term()}
-                                         | {'error', term()}) ->
-                                      log_mode()).
+-type   log_validataor_option() :: {'log_validator', log_validate_fun()}.
+-type    log_validator() :: fun((Id:: '$director' | term()
+                                ,Type:: {'info', 'start'}
+                                      | {'warning', term()}
+                                      | {'error', term()}) ->
+                                   log_mode()).
 -type     log_mode() :: 'short' | 'long' | 'none'.
 ```
 --------------------------------------------------------------------------------
-By default director calls standard `error_logger` for starting children, crashing children, receiving unexpected messages or calls and terminating itself with short description. If you specify `validate_log_fun` option, your fun will be called for every `error_logger` call and should return one of `short`, `long` and `none`. your fun can has following clauses:
+By default director calls standard `error_logger` for starting children, crashing children, receiving unexpected messages or calls and terminating itself with short description. If you specify `log_validator` option, your fun will be called for every `error_logger` call and should return one of `short`, `long` and `none`. your fun can has following clauses:
 ```erlang
 
 % When director itself receives unknown message
-log_validate('$director', {warning,receive_unexpected_message}) ->
+log_validator('$director', {warning,receive_unexpected_message}) ->
     short; % default
 % When director itself receives unknown call
-log_validate('$director', {warning,receive_unexpected_call}) ->
+log_validator('$director', {warning,receive_unexpected_call}) ->
     short; % default
 % When director itself is terminating with reason Reason
-log_validate('$director', {error, Reason}) ->
+log_validator('$director', {error, Reason}) ->
     short; % default, just prints its reason and state, if you want director prints its children, return long
 % When director starts a child with id Id
-log_validate(Id, {info, start}) ->
+log_validator(Id, {info, start}) ->
     short; % default
 % When director's child with id Id crashed with reason Reason
-validate_log(Id, {error, Reason}) ->
+log_validator(Id, {error, Reason}) ->
     short. % default
 ```
-Default validator is `director:log_validate/2` which is equal to `fun(_Id, _Extra) -> short end`.
+Default validator is `director:log_validator/2` which is equal to `fun(_Id, _Extra) -> short end`.
 ## init/1
 You should export it and it should return:
 ```erlang
