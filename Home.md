@@ -1,5 +1,5 @@
 # Welcome
-**Director** is fast, powerful and flexible Erlang/Elixir process supervisor.  
+**Director** is fast, powerful and flexible Erlang process supervisor and manager.  
 
 ## Synopsis
 According to the Erlang's manual documentation:  
