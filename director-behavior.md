@@ -30,48 +30,32 @@ director:start(RegisterName, CallbackModule, InitArgument, StartOpts).
 -type  start_option() :: debug_option()
                        | spawn_options()
                        | timeout_option()
-                       | table_type_option()
                        | log_validator_option().
--type   debug_option() :: {'debug'
-                          ,['trace' 
-                           |'log' 
-                           |'statistics'
-                           |'debug'] 
-                          |[]}.
+-type   debug_option() :: {'debug', ['trace'|'log'|'statistics'|'debug'] | []}.
 -type   spawn_options() :: {'spawn_opt', proc_lib:spawn_option()}.
 -type   timeout_option() :: {'timeout', timeout()}.
--type   table_type_option() :: {'table_type', table_type()}.
--type    table_type() :: 'list' | 'ets'.
--type   log_validataor_option() :: {'log_validator', log_validate_fun()}.
--type    log_validator() :: fun((Id:: '$director' | term()
-                                ,Type:: {'info', 'start'}
-                                      | {'warning', term()}
-                                      | {'error', term()}) ->
-                                   log_mode()).
+-type   log_validator_option() :: {'log_validator', log_validator()}.
+-type    log_validator() :: fun((Type:: log_type(), Extra::term()) -> log_mode()).
+-type     log_type() :: 'info' | 'error' | 'warning'.
 -type     log_mode() :: 'short' | 'long' | 'none'.
 ```
 --------------------------------------------------------------------------------
 By default director calls standard `error_logger` for starting children, crashing children, receiving unexpected messages or calls and terminating itself with short description. If you specify `log_validator` option, your fun will be called for every `error_logger` call and should return one of `short`, `long` and `none`. your fun can has following clauses:
 ```erlang
 
-% When director itself receives unknown message
-log_validator('$director', {warning,receive_unexpected_message}) ->
+% When director receives unknown message
+log_validator(warning, {receive_unexpected_message, _Msg}) ->
     short; % default
 % When director itself receives unknown call
-log_validator('$director', {warning,receive_unexpected_call}) ->
+log_validator(,warning, {receive_unexpected_call, _From, _Other}) ->
     short; % default
 % When director itself is terminating with reason Reason
-log_validator('$director', {error, Reason}) ->
+log_validator(error, _Reason) ->
     short; % default, just prints its reason and state, if you want director prints its children, return long
-% When director starts a child with id Id
-log_validator(Id, {info, start}) ->
-    short; % default
-% When director's child with id Id crashed with reason Reason
-log_validator(Id, {error, Reason}) ->
-    short. % default
 ```
-Default validator is `director:log_validator/2` which is equal to `fun(_Id, _Extra) -> short end`.
-## init/1
+Default validator is `director:log_validator/2` which is equal to `fun(_Type, _Extra) -> short end`.
+
+## callback function `init/1`
 You should export it and it should return:
 ```erlang
 -type init_return() :: {ok, childspecs()}
@@ -86,7 +70,8 @@ You should export it and it should return:
                         ,terminate_timeout => terminate_timeout()
                         ,type => type()
                         ,modules => modules()
-                        ,append => append()}.
+                        ,append => append()
+                        ,log_validator => log_valiator()}.
 
 %% 'id' is mandatory and can be any Erlang term
 -type    id() :: term().
