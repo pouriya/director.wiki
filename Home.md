@@ -25,6 +25,7 @@ According to the Erlang's manual documentation:
 
 All features not listed here.  
 Read in order:  
-2. [**Build**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/Build)
-3. [**'director' behavior**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/director-behavior)
-4. [**Example**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/Example)
+
+2. [**Build**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/Build)  
+3. [**'director' behavior**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/director-behavior)  
+4. [**Example**](https://github.com/Pouriya-Jahanbakhsh/director/wiki/Example)  
