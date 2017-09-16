@@ -53,7 +53,8 @@ log_validator(,warning, {receive_unexpected_call, _From, _Other}) ->
 log_validator(error, _Reason) ->
     short; % default, just prints its reason and state, if you want director prints its children, return long
 ```
-Default validator is `director:log_validator/2` which is equal to `fun(_Type, _Extra) -> short end`.
+Default validator is `director:log_validator/2` which is equal to `fun(_Type, _Extra) -> short end`.  
+**short** means call `error_logger` with short description, **long** means call `error_logger` with long description and **none** means don't call `error_logger`.  
 
 ## callback function `init/1`
 You should export it and it should return:
