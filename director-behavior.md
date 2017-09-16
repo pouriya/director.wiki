@@ -161,6 +161,19 @@ You should export it and it should return:
 %% If 'modules's are in list type, they will sum with each other.
 -type    append() :: boolean().
 
+%% Every child can has its own log_validator too.
+%% But this log_validator will run with different parameters.
+%% can has following clauses:
+%% When this child started
+%% log_validator(info, start) ->
+%%     short; % default
+%% When this child crashed with reason Reason
+%% log_validator(error, _Reason) ->
+%%     short. % default
+-type  log_validator() :: fun((Type:: log_type(), Extra::term()) -> log_mode()).
+-type   log_type() :: 'info' | 'error' | 'warning'.
+-type   log_mode() :: 'short' | 'long' | 'none'.
+
 %% It's like 'childspec/0' type, but it has not 'id' and 'append' keys.
 -type  default_childspec() :: #{start => start()
                                ,plan => plan()
@@ -168,3 +181,4 @@ You should export it and it should return:
                                ,terminate_timeout => terminate_timeout()
                                ,type => type()
                                ,modules => modules()}.
+```
