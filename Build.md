@@ -5,7 +5,7 @@ $ git clone https://github.com/Pouriya-Jahanbakhsh/director.git
 
 
 ## Get compiled
-From [Release 17.9.16](https://github.com/Pouriya-Jahanbakhsh/director/releases/tag/17.9.16) Download **director-17.9.16.tar.gz**
+From [Release 17.9.16](https://github.com/Pouriya-Jahanbakhsh/director/releases/tag/17.9.16) Download **lib.tar.gz**
 
 
 
